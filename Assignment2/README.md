@@ -48,4 +48,17 @@ Cycle 0 is the first cycle after reset.
 The first result appears two clock cycles after its input. After that there is one result every cycle. TL-Verilog adds the flip-flops that carry `$c`, `$d` and `$valid_in` to later stages, so data and valid stay aligned. `$y` is meaningful only when `$valid_out` = 1.
 
 ## 7. Waveform and simulation
-Screenshot and comparison with the table above: to be added after the Makerchip run.
+![Makerchip waveform](images/waveform.png)
+
+Values in the waveform are in hexadecimal.
+
+| Signal | Waveform | Decimal | Calculated |
+|---|---|---|---|
+| `$a`, `$b`, `$c`, `$d` | a, 4, 22, c | 10, 4, 34, 12 | same |
+| `$sum` | e | 14 | 14, from cycle 0 |
+| `$prod` | 1dc | 476 | 476, from cycle 1 |
+| `$y` | 1e8 | 488 | 488, from cycle 2 |
+
+`$valid_out` goes high at cycle 2, two cycles after the first input following reset, and stays high. This matches the table in section 6.
+
+**The short pulse before cycle 0:** in the very first simulation cycle, reset is not yet asserted, so `$valid_in` is 1 for that cycle. This one input moves through the pipeline and appears as a single `$valid_out` pulse two cycles later, while reset is high. After that, `$valid_out` stays 0 until the first input following reset reaches stage 3.
